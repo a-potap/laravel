@@ -12,10 +12,11 @@ This is a comprehensive personal portfolio website built on Laravel that serves 
 - **Multimedia Content**: Music and video sections
 
 ### Interactive Features
-- **Real-time Chat**: Private and group messaging system
-- **Comment Moderation**: Async comment processing via RabbitMQ queue
+- **Real-time Chat**: Private and group messaging system powered by Laravel Reverb (WebSocket broadcasting)
+- **Comment Moderation**: Async comment processing via database queue
 - **Captcha Protection**: Form validation to prevent spam
 - **Bilingual Support**: Russian and English language availability
+- **Weekly Comment Reports**: Automated email reports summarizing new comment activity
 
 ### Technical Features
 - **Content Delivery**: REST API and GraphQL API endpoints

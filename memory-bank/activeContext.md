@@ -1,32 +1,40 @@
 # Active Context
 
 ## Current Work Focus
-- Adding Swagger/OpenAPI descriptions to API resources
-- Specifically working on ChatRoomCollection resource
-- Implementing proper documentation for API endpoints
+- Memory bank refresh to reflect latest project state after major updates
+- Project is on `main` branch with all core features implemented
+- Recent activity: weekly comment reports, Reverb integration, chat system, API tests
 
-## Recent Changes
-- No recent changes to this specific file yet
+## Recent Changes (Last 10 Commits)
+- `dbdf55f` — Refactored weekly comment report command
+- `8bc696e` — Fixed report to handle zero comment count
+- `872b047` — Added weekly comment report console command + mail
+- `700a167` — Added WatchReverb command for monitoring WebSocket server
+- `13f9a46` — Merged `api_tests` branch into main
+- `562064a` — Fixed query error in tests
+- `4068d8c` — Set up Laravel Reverb and upgraded Laravel version
+- `a49cefb`, `7e50b11`, `c8bf8d7`, `d2d84de` — Added API feature tests (auth, messages, chat rooms)
 
 ## Next Steps
-1. Analyze existing ChatRoomCollection resource structure
-2. Add Swagger/OpenAPI annotations/descriptions
-3. Ensure consistency with other API resources
-4. Validate documentation generation
+1. Consider expanding API test coverage for edge cases
+2. Enhance Swagger/OpenAPI annotations on all API resources and controllers
+3. Add integration tests for real-time chat via Reverb
+4. Consider adding rate limiting improvements and monitoring
 
 ## Active Decisions and Considerations
-- Need to understand existing Swagger setup in project
-- Should follow Laravel Swagger documentation patterns
-- Must ensure descriptions are meaningful for API consumers
-- Need to check if there are existing patterns for resource documentation
+- Queue connection uses `database` driver (not RabbitMQ) in production
+- Test environment uses `sync` queue for predictable test execution
+- Broadcasting uses Laravel Reverb with custom app configuration
+- API uses Sanctum 4.0 token authentication
 
 ## Important Patterns and Preferences
-- Using L5-Swagger package for OpenAPI documentation
-- Following Laravel resource collection patterns
-- Consistent documentation approach across all API resources
-- Proper field descriptions and types for API documentation
+- Using L5-Swagger for OpenAPI documentation generation
+- API resources follow standard Laravel Resource/Collection pattern with Swagger annotations
+- Chat authorization via ChatRoomPolicy with gate-based access control
+- Feature tests extend Tests\TestCase with Laravel's built-in HTTP testing methods
 
 ## Learnings and Project Insights
-- Project uses L5-Swagger for API documentation generation
-- API resources follow a standard collection/resource structure
-- Need to understand how Swagger annotations work in this context
+- Laravel was upgraded from 10 → 12; PHP from 8.1 → 8.4
+- RabbitMQ was replaced with database queue + Reverb for real-time
+- CI/CD runs via GitHub Actions on PHP 8.4 with SQLite
+- All major API endpoints have feature test coverage

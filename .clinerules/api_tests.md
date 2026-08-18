@@ -3,9 +3,8 @@ Objective: Generate high-quality HTTP Feature tests for API endpoints.
 Core Requirements:
 - Location: Always save tests in the tests/Feature directory.
 - Base Class: All test classes must extend Tests\TestCase.
-- Namespace: Use namespace Tests\Feature;.
-- Testing Tool: Use Laravel’s built-in HTTP testing methods (e.g., $this->getJson(), $this->postJson(), $this->putJson()) to interact with the application.Response Handling: Always use Laravel's Fluent Assertions (e.g., assertStatus(), assertJson(), assertJsonStructure()) to validate responses.
-- Write negative test cases also.
+- Namespace: Use namespace Tests\Feature.
+- Testing Tool: Use Laravel’s built-in testing methods
 
 
 Code Template:

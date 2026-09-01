@@ -60,4 +60,4 @@
 - Supervisor daemon management for queue workers
 - Laravel Reverb process management for WebSocket server
 - Proper environment variable configuration
-- Security best practices for production deployment
+- Security best practices for production deploymentreverb

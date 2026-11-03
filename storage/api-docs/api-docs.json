@@ -14,7 +14,7 @@
     },
     "servers": [
         {
-            "url": "http://my-default-host.com",
+            "url": "http://a-potap.local/api",
             "description": "A_POTAP API Server"
         }
     ],

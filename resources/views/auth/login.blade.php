@@ -16,7 +16,7 @@
                 <form method="POST" action="{{ \App\Helpers\CustomUrl::url('/login') }}">
                     @csrf
                     <div class="mb-3">
-                        <label for="email" class="form-label">Email</label>
+                        <label for="email" class="form-label">{{ __('common.email') }}</label>
                         <input id="email" type="email" class="form-control @error('email') is-invalid @enderror" name="email" value="{{ old('email') }}" required autofocus>
                         @error('email')
                             <span class="invalid-feedback" role="alert"><strong>{{ $message }}</strong></span>
@@ -24,7 +24,7 @@
                     </div>
 
                     <div class="mb-3">
-                        <label for="password" class="form-label">{{ __('Password') }}</label>
+                        <label for="password" class="form-label">{{ __('common.password') }}</label>
                         <input id="password" type="password" class="form-control @error('password') is-invalid @enderror" name="password" required>
                         @error('password')
                             <span class="invalid-feedback" role="alert"><strong>{{ $message }}</strong></span>
@@ -33,15 +33,15 @@
 
                     <div class="mb-3 form-check">
                         <input class="form-check-input" type="checkbox" name="remember" id="remember" {{ old('remember') ? 'checked' : '' }}>
-                        <label class="form-check-label" for="remember">{{ __('Remember Me') }}</label>
+                        <label class="form-check-label" for="remember">{{ __('common.remember_me') }}</label>
                     </div>
 
                     <div class="d-flex justify-content-between align-items-center">
-                        <button type="submit" class="btn btn-primary">{{ __('Login') }}</button>
+                        <button type="submit" class="btn btn-primary">{{ __('common.login') }}</button>
                         <div>
-                            <a href="{{ \App\Helpers\CustomUrl::url('/forgot-password') }}">{{ __('Forgot Your Password?') }}</a>
+                            <a href="{{ \App\Helpers\CustomUrl::url('/forgot-password') }}">{{ __('common.forgot_password') }}</a>
                             <span class="mx-2">|</span>
-                            <a href="{{ \App\Helpers\CustomUrl::url('/register') }}">{{ __('Register') }}</a>
+                            <a href="{{ \App\Helpers\CustomUrl::url('/register') }}">{{ __('common.register') }}</a>
                         </div>
                     </div>
                 </form>

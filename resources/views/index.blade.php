@@ -59,7 +59,28 @@
                                 <li class="nav-item">
                                     <a class="nav-link" href="{{\App\Helpers\CustomUrl::url('/resume')}}">{{__('common.resume')}}</a>
                                 </li>
-
+                                @guest
+                                <li class="nav-item">
+                                    <a class="nav-link" href="{{\App\Helpers\CustomUrl::url('/login')}}">{{ __('Login') }}</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="{{\App\Helpers\CustomUrl::url('/register')}}">{{ __('Register') }}</a>
+                                </li>
+                                @else
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                        {{ auth()->user()->name }}
+                                    </a>
+                                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+                                        <li>
+                                            <form method="POST" action="{{ \App\Helpers\CustomUrl::url('/logout') }}" class="px-3 py-1">
+                                                @csrf
+                                                <button type="submit" class="btn btn-link p-0 text-decoration-none">{{ __('Logout') }}</button>
+                                            </form>
+                                        </li>
+                                    </ul>
+                                </li>
+                                @endguest
                             </ul>
                         </div>
                     </div>

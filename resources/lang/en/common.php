@@ -7,4 +7,6 @@ return [
     'music' => "Music",
     'video' => "Video",
     'resume' => "Resume",
+    'login' => 'Login',
+    'register' => 'Register',
 ];

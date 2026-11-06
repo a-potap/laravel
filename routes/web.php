@@ -41,6 +41,30 @@ foreach ($languages as $language) {
             Route::get('/photo/{album}', 'show');
             Route::get('/photo', 'index');
         });
+
+            // Web authentication routes (localized)
+            Route::get('/auth-test', function () { return 'ok'; });
+            Route::controller(\App\Http\Controllers\Auth\LoginController::class)->group(function () {
+                Route::get('/login', 'showLoginForm')->name('login');
+                Route::post('/login', 'login');
+            });
+
+            Route::post('/logout', [\App\Http\Controllers\Auth\LogoutController::class, 'logout'])->name('logout');
+
+            Route::controller(\App\Http\Controllers\Auth\RegisterController::class)->group(function () {
+                Route::get('/register', 'showRegistrationForm')->name('register');
+                Route::post('/register', 'register');
+            });
+
+            Route::controller(\App\Http\Controllers\Auth\ForgotPasswordController::class)->group(function () {
+                Route::get('/forgot-password', 'showLinkRequestForm')->name('password.request');
+                Route::post('/forgot-password', 'sendResetLinkEmail')->name('password.email');
+            });
+
+            Route::controller(\App\Http\Controllers\Auth\ResetPasswordController::class)->group(function () {
+                Route::get('/reset-password/{token}', 'showResetForm')->name('password.reset');
+                Route::post('/reset-password', 'reset')->name('password.update');
+            });
     });
 }
 

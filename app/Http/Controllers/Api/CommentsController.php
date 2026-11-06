@@ -88,7 +88,14 @@ class CommentsController extends Controller
      */
     public function store(StoreCommentRequest $request)
     {
-        $comment = Comment::create($request->all());
+        $data = $request->all();
+        if (auth('sanctum')->check()) {
+            $data['iduser'] = (string) auth('sanctum')->user()->name;
+        } elseif (auth()->check()) {
+            $data['iduser'] = (string) auth()->user()->name;
+        }
+
+        $comment = Comment::create($data);
 
         return (new CommentResource($comment))
             ->response()

@@ -5,6 +5,14 @@
 - Project is on `main` branch with all core features implemented
 - Recent activity: weekly comment reports, Reverb integration, chat system, API tests
 
+### Comment Form UX/Validation Update (Nov 2026)
+- Web comment form no longer asks for name or CAPTCHA when user is authenticated.
+- Guests must provide name (`iduser`) and pass CAPTCHA.
+- StoreCommentRequest (web/api) now uses conditional rules based on auth status and validates `blog_id` with `exists:blog,id`.
+- BlogController and API CommentsController auto-fill `iduser` from the authenticated user name when omitted.
+- Blade `resources/views/blog/form.blade.php` shows name and captcha only for guests; authenticated users pass hidden `iduser`.
+- Added Feature test ensuring API sets `iduser` from authenticated user when not provided.
+
 ## Recent Changes (Last 10 Commits)
 - `dbdf55f` — Refactored weekly comment report command
 - `8bc696e` — Fixed report to handle zero comment count

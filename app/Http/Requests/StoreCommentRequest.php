@@ -23,18 +23,23 @@ class StoreCommentRequest extends FormRequest
      */
     public function rules()
     {
+        $isAuthenticated = auth()->check();
+
         return [
-            'blog_id' => 'required|integer',
-            'iduser' => 'required',
-            'text' => 'required',
-            'captcha' => 'required|captcha',
+            // Ensure the blog exists; table is named 'blog'
+            'blog_id' => 'required|integer|exists:blog,id',
+            // Only require name for guests; keep nullable for logged-in users
+            'iduser' => $isAuthenticated ? 'nullable|string|max:15' : 'required|string|max:15',
+            'text' => 'required|string',
+            // Captcha required for guests only
+            'captcha' => $isAuthenticated ? 'nullable' : 'required|captcha',
         ];
     }
 
     protected function prepareForValidation(): void
     {
         $this->merge([
-            'blog_id' => $this->route()->parameter('blog'),
+            'blog_id' => $this->route('blog') ?? $this->route('id') ?? $this->route()->parameter('blog'),
         ]);
     }
 }

@@ -192,6 +192,28 @@ class CommentsControllerTest extends TestCase
         ]);
     }
 
+    public function test_store_uses_authenticated_user_name_when_iduser_not_provided(): void
+    {
+        $user = \App\Models\User::factory()->create(['name' => 'AuthUser']);
+
+        $commentData = [
+            'text' => 'Auth user comment',
+            'blog_id' => $this->blog->id,
+        ];
+
+        $response = $this->actingAs($user)->postJson("/api/blog/{$this->blog->id}/comments", $commentData);
+
+        $response->assertStatus(201)
+            ->assertJsonPath('data.user', 'AuthUser')
+            ->assertJsonPath('data.text', 'Auth user comment');
+
+        $this->assertDatabaseHas('blog_coments', [
+            'iduser' => 'AuthUser',
+            'text' => 'Auth user comment',
+            'blog_id' => $this->blog->id,
+        ]);
+    }
+
     public function test_store_requires_iduser(): void
     {
         $response = $this->postJson("/api/blog/{$this->blog->id}/comments", [

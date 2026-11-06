@@ -48,17 +48,19 @@ class StoreCommentRequest extends FormRequest
      */
     public function rules()
     {
+        $isAuthenticated = auth('sanctum')->check() || auth()->check();
+
         return [
-            'blog_id' => 'required|integer',
-            'iduser' => 'required',
-            'text' => 'required'
+            'blog_id' => 'required|integer|exists:blog,id',
+            'iduser' => $isAuthenticated ? 'nullable|string|max:15' : 'required|string|max:15',
+            'text' => 'required|string',
         ];
     }
 
     protected function prepareForValidation(): void
     {
         $this->merge([
-            'blog_id' => $this->route()->parameter('blog'),
+            'blog_id' => $this->route('blog') ?? $this->route('id') ?? $this->route()->parameter('blog'),
         ]);
     }
 }

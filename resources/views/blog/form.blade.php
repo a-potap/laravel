@@ -13,13 +13,15 @@
           action="{{\App\Helpers\CustomUrl::url('/post/'.$blog->id.'/comment')}}#comments">
         @csrf
         <input type="hidden" name="blog_id" value="{{$blog->id}}">
-        <div class="form-group">
-            <label for="iduser_f">{{__('blog.name')}}</label>
-            <input type="text" id="iduser_f" name="iduser" class="form-control" required="" value="{{ old('iduser') }}">
-            @error('iduser')
-            <div class="alert alert-danger mt-1 mb-1">{{ $message }}</div>
-            @enderror
-        </div>
+        @guest
+            <div class="form-group">
+                <label for="iduser_f">{{__('blog.name')}}</label>
+                <input type="text" id="iduser_f" name="iduser" class="form-control" required="" value="{{ old('iduser') }}">
+                @error('iduser')
+                <div class="alert alert-danger mt-1 mb-1">{{ $message }}</div>
+                @enderror
+            </div>
+        @endguest
         <div class="form-group">
             <label for="text_f">{{__('blog.message')}}</label>
             <textarea name="text" class="form-control" required="" id="text_f">{{ old('text') }}</textarea>
@@ -27,23 +29,25 @@
             <div class="alert alert-danger mt-1 mb-1">{{ $message }}</div>
             @enderror
         </div>
-        <div class="form-group">
-            <label for="captcha_f">{{__('blog.captcha')}}</label>
-            <div class="row">
-                <div class="col-5">
-                    <input id="captcha_f" type="text" class="form-control" placeholder="{{__('blog.captcha_placeholder')}}" name="captcha" required="">
+        @guest
+            <div class="form-group">
+                <label for="captcha_f">{{__('blog.captcha')}}</label>
+                <div class="row">
+                    <div class="col-5">
+                        <input id="captcha_f" type="text" class="form-control" placeholder="{{__('blog.captcha_placeholder')}}" name="captcha" required="">
+                    </div>
+                    <div class="col-7 captcha">
+                        <span>{!! captcha_img() !!}</span>
+                        <button type="button" class="btn btn-danger" id="reload" onclick="captchaReload();">
+                            ↻
+                        </button>
+                    </div>
                 </div>
-                <div class="col-7 captcha">
-                    <span>{!! captcha_img() !!}</span>
-                    <button type="button" class="btn btn-danger" id="reload" onclick="captchaReload();">
-                        ↻
-                    </button>
-                </div>
+                @error('captcha')
+                <div class="alert alert-danger mt-1 mb-1">{{ $message }}</div>
+                @enderror
             </div>
-            @error('captcha')
-            <div class="alert alert-danger mt-1 mb-1">{{ $message }}</div>
-            @enderror
-        </div>
+        @endguest
 
         <div class="form-group mt-2">
             <button type="submit" class="btn btn-primary">{{__('blog.submit')}}</button>
@@ -52,12 +56,14 @@
     </form>
 </div>
 
-<script type="text/javascript">
-    function captchaReload() {
-        fetch("/reload-captcha")
-            .then((response) => response.json())
-            .then((json) => {
-                document.querySelector('.captcha span').innerHTML = json.captcha;
-            });
-    }
-</script>
+@guest
+    <script type="text/javascript">
+        function captchaReload() {
+            fetch("/reload-captcha")
+                .then((response) => response.json())
+                .then((json) => {
+                    document.querySelector('.captcha span').innerHTML = json.captcha;
+                });
+        }
+    </script>
+@endguest

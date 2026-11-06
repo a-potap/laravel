@@ -37,10 +37,17 @@ class BlogController extends Controller
 
     public function comment(StoreCommentRequest $request)
     {
-        // $comment = Comment::create($request->all());
+        // Prepare payload for async validation/creation
+        $data = $request->except('captcha');
 
-        ValidateComment::dispatch($request->all());
+        // If user is authenticated, always use their account name
+        if (auth()->check()) {
+            $data['iduser'] = (string) auth()->user()->name;
+        }
 
-        return Redirect::to( CustomUrl::url('/post/'.$request->post('blog_id')))->with('comment.success', __('blog.success'));
+        ValidateComment::dispatch($data);
+
+        return Redirect::to(CustomUrl::url('/post/' . $request->post('blog_id')))
+            ->with('comment.success', __('blog.success'));
     }
 }

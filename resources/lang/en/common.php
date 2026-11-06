@@ -9,6 +9,7 @@ return [
     'resume' => "Resume",
     'login' => 'Login',
     'register' => 'Register',
+    'logout' => 'Logout',
     'name' => 'Name',
     'email' => 'Email',
     'password' => 'Password',

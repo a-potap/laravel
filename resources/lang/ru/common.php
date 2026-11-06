@@ -9,6 +9,7 @@ return [
     'resume' => "Резюме",
     'login' => 'Войти',
     'register' => 'Регистрация',
+    'logout' => 'Выйти',
     'name' => 'Имя',
     'email' => 'Email',
     'password' => 'Пароль',

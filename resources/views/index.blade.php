@@ -61,10 +61,7 @@
                                 </li>
                                 @guest
                                 <li class="nav-item">
-                                    <a class="nav-link" href="{{\App\Helpers\CustomUrl::url('/login')}}">{{ __('Login') }}</a>
-                                </li>
-                                <li class="nav-item">
-                                    <a class="nav-link" href="{{\App\Helpers\CustomUrl::url('/register')}}">{{ __('Register') }}</a>
+                                    <a class="nav-link" href="{{\App\Helpers\CustomUrl::url('/login')}}">{{ __('common.login') }}</a>
                                 </li>
                                 @else
                                 <li class="nav-item dropdown">
@@ -75,7 +72,7 @@
                                         <li>
                                             <form method="POST" action="{{ \App\Helpers\CustomUrl::url('/logout') }}" class="px-3 py-1">
                                                 @csrf
-                                                <button type="submit" class="btn btn-link p-0 text-decoration-none">{{ __('Logout') }}</button>
+                                                <button type="submit" class="btn btn-link p-0 text-decoration-none">{{ __('common.logout') }}</button>
                                             </form>
                                         </li>
                                     </ul>

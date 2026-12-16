@@ -21,7 +21,7 @@ class PhotoController extends Controller
 
     public function show($albumId)
     {
-        $album = Photo::where('folder' , '=', $albumId)->first();
+        $album = Photo::where('folder', '=', $albumId)->firstOrFail();
         return view('photo.show',compact('album'));
     }
 

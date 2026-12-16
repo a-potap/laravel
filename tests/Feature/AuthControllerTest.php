@@ -243,6 +243,42 @@ class AuthControllerTest extends TestCase
             ->assertJsonValidationErrors(['email']);
     }
 
+    public function test_login_is_rate_limited_after_five_attempts(): void
+    {
+        $data = [
+            'email' => 'testuser@example.com',
+            'password' => 'wrongpassword',
+        ];
+
+        for ($i = 0; $i < 5; $i++) {
+            $this->postJson('/api/auth/login', $data)->assertStatus(422);
+        }
+
+        $response = $this->postJson('/api/auth/login', $data);
+
+        $response->assertStatus(429)
+            ->assertJson(['message' => 'Too many login attempts. Please try again in a minute.']);
+    }
+
+    public function test_register_is_rate_limited_after_five_attempts(): void
+    {
+        $data = [
+            'name' => 'Test User',
+            'email' => 'invalid-email',
+            'password' => 'password123',
+            'password_confirmation' => 'password123',
+        ];
+
+        for ($i = 0; $i < 5; $i++) {
+            $this->postJson('/api/auth/register', $data)->assertStatus(422);
+        }
+
+        $response = $this->postJson('/api/auth/register', $data);
+
+        $response->assertStatus(429)
+            ->assertJson(['message' => 'Too many login attempts. Please try again in a minute.']);
+    }
+
     public function test_logout_deletes_token_and_returns_success(): void
     {
         $user = User::factory()->create();

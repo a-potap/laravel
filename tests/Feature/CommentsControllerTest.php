@@ -261,6 +261,55 @@ class CommentsControllerTest extends TestCase
         $response->assertStatus(429);
     }
 
+    public function test_store_rejects_text_with_html_tags(): void
+    {
+        $response = $this->postJson("/api/blog/{$this->blog->id}/comments", [
+            'iduser' => 'TestUser',
+            'text' => '<b>Bold</b> comment <script>alert(1)</script>',
+            'blog_id' => $this->blog->id,
+        ]);
+
+        $response->assertStatus(422)
+            ->assertJsonStructure([
+                'errors' => [
+                    'text',
+                ]
+            ]);
+
+        $this->assertDatabaseCount('blog_coments', 0);
+    }
+
+    public function test_store_rejects_text_longer_than_max_length(): void
+    {
+        $response = $this->postJson("/api/blog/{$this->blog->id}/comments", [
+            'iduser' => 'TestUser',
+            'text' => str_repeat('a', 1001),
+            'blog_id' => $this->blog->id,
+        ]);
+
+        $response->assertStatus(422)
+            ->assertJsonStructure([
+                'errors' => [
+                    'text',
+                ]
+            ]);
+
+        $this->assertDatabaseCount('blog_coments', 0);
+    }
+
+    public function test_store_accepts_text_at_max_length_without_html(): void
+    {
+        $response = $this->postJson("/api/blog/{$this->blog->id}/comments", [
+            'iduser' => 'TestUser',
+            'text' => str_repeat('a', 1000),
+            'blog_id' => $this->blog->id,
+        ]);
+
+        $response->assertStatus(201);
+
+        $this->assertDatabaseCount('blog_coments', 1);
+    }
+
     public function test_store_with_empty_body(): void
     {
         $response = $this->postJson("/api/blog/{$this->blog->id}/comments", []);

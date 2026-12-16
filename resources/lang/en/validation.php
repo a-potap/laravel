@@ -145,6 +145,9 @@ return [
         'attribute-name' => [
             'rule-name' => 'custom-message',
         ],
+        'text' => [
+            'no_html' => 'The :attribute must not contain HTML tags.',
+        ],
     ],
 
     /*

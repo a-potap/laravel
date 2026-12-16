@@ -292,7 +292,7 @@
                 }
             }
         },
-        "/chat-rooms": {
+        "/chat/rooms": {
             "get": {
                 "tags": [
                     "Chat Rooms"
@@ -389,7 +389,7 @@
                 ]
             }
         },
-        "/chat-rooms/{id}": {
+        "/chat/rooms/{id}": {
             "get": {
                 "tags": [
                     "Chat Rooms"
@@ -440,25 +440,33 @@
                 ]
             }
         },
-        "/chat-rooms/private": {
-            "get": {
+        "/chat/rooms/private": {
+            "post": {
                 "tags": [
                     "Chat Rooms"
                 ],
                 "summary": "Get or create private chat",
                 "description": "Returns existing private chat or creates new one for two users",
                 "operationId": "getOrCreatePrivateChat",
-                "parameters": [
-                    {
-                        "name": "recipient_id",
-                        "in": "query",
-                        "description": "Recipient user id",
-                        "required": true,
-                        "schema": {
-                            "type": "integer"
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "recipient_id"
+                                ],
+                                "properties": {
+                                    "recipient_id": {
+                                        "type": "integer",
+                                        "example": 2
+                                    }
+                                },
+                                "type": "object"
+                            }
                         }
                     }
-                ],
+                },
                 "responses": {
                     "200": {
                         "description": "Successful operation",
@@ -488,7 +496,7 @@
                 ]
             }
         },
-        "/chat-rooms/{id}/participants": {
+        "/chat/rooms/{id}/participants": {
             "post": {
                 "tags": [
                     "Chat Rooms"
@@ -568,7 +576,7 @@
                 ]
             }
         },
-        "/chat-rooms/{id}/participants/{user_id}": {
+        "/chat/rooms/{id}/participants/{userId}": {
             "delete": {
                 "tags": [
                     "Chat Rooms"
@@ -587,7 +595,7 @@
                         }
                     },
                     {
-                        "name": "user_id",
+                        "name": "userId",
                         "in": "path",
                         "description": "User id to remove",
                         "required": true,
@@ -628,8 +636,8 @@
                 ]
             }
         },
-        "/chat-rooms/{id}/read": {
-            "put": {
+        "/chat/rooms/{id}/read": {
+            "post": {
                 "tags": [
                     "Chat Rooms"
                 ],

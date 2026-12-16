@@ -7,6 +7,7 @@
 /public/js
 /storage/*.key
 /vendor
+/bin
 .env
 .env.backup
 .phpunit.result.cache

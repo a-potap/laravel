@@ -1,9 +1,9 @@
 # Active Context
 
 ## Current Work Focus
-- Memory bank refresh to reflect latest project state after major updates
-- Project is on `main` branch with all core features implemented
-- Recent activity: weekly comment reports, Reverb integration, chat system, API tests
+- Security/code-quality audit `ревью.MD` (revision 2) triaged into GitHub: issues #12–#36 in `a-potap/laravel`, all added to GitHub Project "Blog" (#1) with Status=Backlog; High → Priority P1 + `bug`, Medium → P2, Low/Tests → no priority
+- Audit findings: 10 High (2.1–2.10), 6 Medium (3.1–3.6), 4 Low (4.1–4.4), 5 test tasks (section 6)
+- Most critical: #12 (CommentNotify silent failure — comment notification emails never sent), #15 (no chat-room broadcast channel auth), #16 (Sanctum tokens never expire)
 
 ### Comment Form UX/Validation Update (Nov 2026)
 - Web comment form no longer asks for name or CAPTCHA when user is authenticated.

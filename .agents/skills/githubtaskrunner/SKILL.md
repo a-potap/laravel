@@ -8,7 +8,6 @@ description: Fetch a task from GitHub Projects Ready, clarify requirements, impl
 ## Rules
 
 - Always use the configured **GitHub MCP** tools to interact with the project specified in the Configuration section above.
-- Never commit directly to `main` or `master`.
 - If the task requirements are ambiguous, **stop and ask the user clarifying questions** before writing any code.
 - Move task to `In review` when task is done
 

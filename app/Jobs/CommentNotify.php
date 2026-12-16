@@ -24,14 +24,8 @@ class CommentNotify implements ShouldQueue
 
     public function handle(): void
     {
-        $queueName = $this->job->getQueue();
-        
-        if ($queueName === 'potap.comments.notify_mail') {
-            Mail::to(config('app.admin_mail'))->send(new CommentNew($this->comment));
-        }
+        Mail::to(config('app.admin_mail'))->send(new CommentNew($this->comment));
 
-        if ($queueName === 'potap.comments.notify_tel') {
-            Log::info('Notify telegram');
-        }
+        Log::info('Notify telegram');
     }
 }

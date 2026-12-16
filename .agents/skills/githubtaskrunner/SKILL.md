@@ -33,4 +33,4 @@ Use this skill when starting work on a new task from the project board.
 5. **Verify Changes**: Run tests and linters to ensure everything passes.
 6. **Commit & Push**: Commit changes referencing the issue (`feat: description (#123)`) and push to GitHub.
 7. **Create Pull Request**: Open a PR against `main` via GitHub MCP with `Closes #123` in the description.
-8. **Update Board**: Move the task on Project #`1` to `In review` and share the PR link.
+8. **Update Board**: Move the task on Project #`1` from `In Progress` to `In review` and share the PR link.

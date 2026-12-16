@@ -14,13 +14,13 @@ class WebAuthTest extends TestCase
     public function test_login_page_loads(): void
     {
         $response = $this->get('/login');
-        $response->assertStatus(200)->assertSee('Login');
+        $response->assertStatus(200)->assertSee(__('common.login'));
     }
 
     public function test_register_page_loads(): void
     {
         $response = $this->get('/register');
-        $response->assertStatus(200)->assertSee('Register');
+        $response->assertStatus(200)->assertSee(__('common.register'));
     }
 
     public function test_user_can_register_and_is_authenticated(): void
@@ -78,6 +78,6 @@ class WebAuthTest extends TestCase
     public function test_password_reset_request_and_form_load(): void
     {
         $response = $this->get('/forgot-password');
-        $response->assertStatus(200)->assertSee('Reset Password');
+        $response->assertStatus(200)->assertSee(__('common.reset_password'));
     }
 }

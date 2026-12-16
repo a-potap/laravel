@@ -325,4 +325,22 @@ class AuthControllerTest extends TestCase
 
         $response->assertStatus(401);
     }
+
+    public function test_expired_token_cannot_access_protected_route(): void
+    {
+        $user = User::factory()->create();
+
+        $plainTextToken = $user->createToken('auth-token')->plainTextToken;
+
+        [$id] = explode('|', $plainTextToken, 2);
+
+        $user->tokens()
+            ->where('id', $id)
+            ->update(['created_at' => now()->subDays(31)]);
+
+        $response = $this->withHeader('Authorization', 'Bearer '.$plainTextToken)
+            ->getJson('/api/auth/me');
+
+        $response->assertStatus(401);
+    }
 }

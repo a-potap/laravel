@@ -17,7 +17,7 @@ class CommentNotify implements ShouldQueue
 
     public function __construct(
         public Comment $comment
-    ){
+    ) {
         $this->onQueue('notify');
     }
 

@@ -25,6 +25,7 @@
 - **Documentation**: Swagger/OpenAPI documentation auto-generated via L5-Swagger
 - **Code Organization**: Clean MVC structure with proper separation of concerns
 - **Security**: CAPTCHA protection, Sanctum authentication, and throttling middleware implemented
+- **Admin email configuration**: Canonical admin notification email at `config('mail.admin')`; jobs / commands (e.g., `CommentNotify`, `SendWeeklyCommentReport`) must use this key instead of a separate `app.admin_mail`.
 - **Code Style**: Laravel Pint for consistent formatting
 
 ## What Needs Improvement

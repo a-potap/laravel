@@ -14,8 +14,11 @@
 - Blade `resources/views/blog/form.blade.php` shows name and captcha only for guests; authenticated users pass hidden `iduser`.
 - Added Feature test ensuring API sets `iduser` from authenticated user when not provided.
 
-## Recent Changes (Last 10 Commits)
+## Recent Changes (Last 10 Commits / Tasks)
 
+- **[High 2.10 FIXED]** — Removed hard-coded personal admin email from config and unified admin notification email via `config('mail.admin')` (issue #21, Project "Blog" P1). `CommentNotify` now sends to `config('mail.admin')`; redundant `config('app.admin_mail')` entry removed.
+- **[High 2.9 FIXED]** — Fixed SendWeeklyCommentReport date range (issue #20): comments on last day of week after midnight now included. Added `->endOfDay()` to query and comprehensive edge case test.
+- `1e30048` — Fixed PhotoController::show to 404 on unknown album (issue #18, board Done) + PhotoAlbumTest
 - `dbdf55f` — Refactored weekly comment report command
 - `8bc696e` — Fixed report to handle zero comment count
 - `872b047` — Added weekly comment report console command + mail

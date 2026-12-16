@@ -220,4 +220,41 @@ class SendWeeklyCommentReportTest extends TestCase
             return true;
         });
     }
+
+    public function test_command_includes_comments_on_last_day_of_week_after_midnight(): void
+    {
+        Mail::fake();
+        Config::set('mail.admin', 'admin@example.com');
+
+        $blog = Blog::factory()->create([
+            'title' => 'Test Blog',
+            'title_en' => 'Test Blog EN',
+        ]);
+
+        $pastWeek = now()->subWeek()->startOfWeek();
+        $lastDayOfWeek = $pastWeek->copy()->endOfWeek();
+
+        // Create a comment on the last day of the week, well after midnight (e.g., at 15:30)
+        Comment::factory()->create([
+            'blog_id' => $blog->id,
+            'date' => $lastDayOfWeek->copy()->setTime(15, 30),
+        ]);
+
+        // Create another comment at 23:59 on the last day
+        Comment::factory()->create([
+            'blog_id' => $blog->id,
+            'date' => $lastDayOfWeek->copy()->setTime(23, 59),
+        ]);
+
+        $this->artisan(SendWeeklyCommentReport::class)
+            ->expectsOutput('Weekly comment report sent to admin. Total comments: 2')
+            ->assertExitCode(0);
+
+        Mail::assertSent(WeeklyCommentReport::class, function ($mail) {
+            $this->assertEquals(2, $mail->report[0]['comments_count']);
+            $this->assertEquals(2, $mail->totalComments);
+
+            return true;
+        });
+    }
 }

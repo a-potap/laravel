@@ -16,8 +16,8 @@ use Illuminate\Support\Facades\Route;
 
 // Authentication routes
 Route::controller(\App\Http\Controllers\Api\AuthController::class)->prefix('auth')->group(function () {
-    Route::post('/register', 'register');
-    Route::post('/login', 'login');
+    Route::post('/register', 'register')->middleware('throttle:login');
+    Route::post('/login', 'login')->middleware('throttle:login');
     Route::post('/logout', 'logout')->middleware('auth:sanctum');
     Route::get('/me', 'me')->middleware('auth:sanctum');
 });

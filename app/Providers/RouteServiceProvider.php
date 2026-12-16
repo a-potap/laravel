@@ -72,5 +72,10 @@ class RouteServiceProvider extends ServiceProvider
         RateLimiter::for('messages', function (Request $request) {
             return Limit::perMinute(60)->by(optional($request->user())->id ?: $request->ip());
         });
+        RateLimiter::for('login', function (Request $request) {
+            return Limit::perMinute(5)->by($request->ip())->response(function () {
+                return response(['message' => 'Too many login attempts. Please try again in a minute.'], 429);
+            });
+        });
     }
 }

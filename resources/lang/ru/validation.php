@@ -135,6 +135,9 @@ return [
         'attribute-name' => [
             'rule-name' => 'custom-message',
         ],
+        'text' => [
+            'no_html' => 'Поле :attribute не должно содержать HTML-теги.',
+        ],
     ],
 
     /*

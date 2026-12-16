@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Api;
 
+use Closure;
 use Illuminate\Foundation\Http\FormRequest;
 
 /**
@@ -53,7 +54,16 @@ class StoreCommentRequest extends FormRequest
         return [
             'blog_id' => 'required|integer|exists:blog,id',
             'iduser' => $isAuthenticated ? 'nullable|string|max:15' : 'required|string|max:15',
-            'text' => 'required|string',
+            'text' => [
+                'required',
+                'string',
+                'max:1000',
+                function (string $attribute, mixed $value, Closure $fail): void {
+                    if (strip_tags((string) $value) !== (string) $value) {
+                        $fail(__('validation.custom.text.no_html', ['attribute' => $attribute]));
+                    }
+                },
+            ],
         ];
     }
 

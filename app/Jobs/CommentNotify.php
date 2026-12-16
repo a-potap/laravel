@@ -10,7 +10,6 @@ use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Mail;
-use Illuminate\Support\Facades\Log;
 
 class CommentNotify implements ShouldQueue
 {
@@ -25,7 +24,5 @@ class CommentNotify implements ShouldQueue
     public function handle(): void
     {
         Mail::to(config('app.admin_mail'))->send(new CommentNew($this->comment));
-
-        Log::info('Notify telegram');
     }
 }

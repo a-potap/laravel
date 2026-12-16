@@ -16,6 +16,8 @@
 
 ## Recent Changes (Last 10 Commits)
 
+- **[High 2.9 FIXED]** — Fixed SendWeeklyCommentReport date range (issue #20): comments on last day of week after midnight now included. Added `->endOfDay()` to query and comprehensive edge case test.
+- `1e30048` — Fixed PhotoController::show to 404 on unknown album (issue #18, board Done) + PhotoAlbumTest
 - `dbdf55f` — Refactored weekly comment report command
 - `8bc696e` — Fixed report to handle zero comment count
 - `872b047` — Added weekly comment report console command + mail

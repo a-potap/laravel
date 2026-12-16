@@ -28,8 +28,8 @@ class SendWeeklyCommentReport extends Command
      */
     public function handle(): int
     {
-        $startOfWeek = now()->subWeek()->startOfWeek()->toDateString();
-        $endOfWeek = now()->subWeek()->endOfWeek()->toDateString();
+        $startOfWeek = now()->subWeek()->startOfWeek();
+        $endOfWeek = now()->subWeek()->endOfWeek()->endOfDay();
 
         $commentsByBlog = Comment::leftJoin('blog', 'blog_coments.blog_id', '=', 'blog.id')
             ->whereBetween('blog_coments.date', [$startOfWeek, $endOfWeek])
@@ -51,8 +51,8 @@ class SendWeeklyCommentReport extends Command
         Mail::to(config('mail.admin'))
             ->send(new WeeklyCommentReport(
                 report: $report,
-                periodStart: $startOfWeek,
-                periodEnd: $endOfWeek,
+                periodStart: $startOfWeek->toDateString(),
+                periodEnd: $endOfWeek->toDateString(),
                 totalComments: $totalComments,
             ));
 
